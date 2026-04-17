@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Kite FDaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🪁</span>
+          <span class="logo-text">Kite FDaaS</span>
+        </div>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="heatmap.html" class="nav-item">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">Revenue Heatmap</span>
+        </a>
+        <a href="ait-interceptor.html" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">AIT Interceptor</span>
+        </a>
+        <a href="agentforce.html" class="nav-item">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Agentforce Governor</span>
+        </a>
+        <a href="billing-recovery.html" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Billing Recovery</span>
+        </a>
+        <a href="security.html" class="nav-item">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label">Security Intelligence</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="nav-icon">🚨</span>
+          <span class="nav-label">Alerts & Kill-Switch</span>
+        </a>
+        <a href="settings.html" class="nav-item active">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+          <h1 class="page-title">Settings & Configuration</h1>
+        </div>
+        
+        <div class="top-bar-right">
+          <div class="search-box">
+            <input type="search" placeholder="Search..." />
+          </div>
+          
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon-dark">🌙</span>
+            <span class="theme-icon-light">☀️</span>
+          </button>
+          
+          <div class="user-menu">
+            <button class="user-avatar">SJ</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="settings-container">
+          
+          <!-- Section 1: Detection Thresholds -->
+          <section class="settings-section">
+            <div class="section-header">
+              <h2>Detection Thresholds</h2>
+              <p class="section-description">Configure sensitivity and limits for fraud detection systems</p>
+            </div>
+            
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label class="setting-label">
+                  AIT Detection Sensitivity
+                  <span class="setting-help">Higher values = more strict filtering</span>
+                </label>
+                <div class="setting-control">
+                  <input type="range" min="1" max="10" value="7" class="slider" id="aitSensitivity" />
+                  <output class="slider-value" id="aitSensitivityValue">7</output>
+                </div>
+              </div>
+              
+              <div class="setting-item">
+                <label class="setting-label">
+                  Agentforce Rate Limit (TPS)
+                  <span class="setting-help">Maximum transactions per second per agent</span>
+                </label>
+                <div class="setting-control">
+                  <input type="number" value="10000" class="number-input" />
+                </div>
+              </div>
+              
+              <div class="setting-item">
+                <label class="setting-label">
+                  RaiseError() Recovery Fee
+                  <span class="setting-help">Percentage of compute cost to recover</span>
+                </label>
+                <div class="setting-control">
+                  <input type="number" value="10" min="0" max="100" class="number-input" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Kill-Switch Auto-Trigger Rules -->
+          <section class="settings-section">
+            <div class="section-header">
+              <h2>Kill-Switch Auto-Trigger Rules</h2>
+              <p class="section-description">Define conditions for automatic kill-switch activation</p>
+            </div>
+            
+            <div class="rules-list">
+              <div class="rule-item">
+                <div class="rule-header">
+                  <div class="rule-toggle">
+                    <input type="checkbox" id="rule1" checked />
+                    <label for="rule1">Enable Rule</label>
+                  </div>
+                  <h4>Velocity Spike Detection</h4>
+                </div>
+                <div class="rule-config">
+                  <div class="config-row">
+                    <span>Trigger when TPS exceeds</span>
+                    <input type="number" value="400" class="inline-input" />
+                    <span>% of 30-day average</span>
+                  </div>
+                  <div class="config-row">
+                    <span>Grace period:</span>
+                    <input type="number" value="60" class="inline-input" />
+                    <span>seconds</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="rule-item">
+                <div class="rule-header">
+                  <div class="rule-toggle">
+                    <input type="checkbox" id="rule2" checked />
+                    <label for="rule2">Enable Rule</label>
+                  </div>
+                  <h4>Budget Exhaustion Protection</h4>
+                </div>
+                <div class="rule-config">
+                  <div class="config-row">
+                    <span>Trigger when budget consumed exceeds</span>
+                    <input type="number" value="90" class="inline-input" />
+                    <span>%</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="rule-item">
+                <div class="rule-header">
+                  <div class="rule-toggle">
+                    <input type="checkbox" id="rule3" checked />
+                    <label for="rule3">Enable Rule</label>
+                  </div>
+                  <h4>Premium-Rate SMS Cluster Detection</h4>
+                </div>
+                <div class="rule-config">
+                  <div class="config-row">
+                    <span>Trigger when</span>
+                    <input type="number" value="100" class="inline-input" />
+                    <span>premium-rate messages detected in</span>
+                    <input type="number" value="5" class="inline-input" />
+                    <span>minutes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary">Add New Rule</button>
+          </section>
+
+          <!-- Section 3: Notification Integrations -->
+          <section class="settings-section">
+            <div class="section-header">
+              <h2>Notification Integrations</h2>
+              <p class="section-description">Configure alert delivery channels</p>
+            </div>
+            
+            <div class="integration-list">
+              <div class="integration-item">
+                <div class="integration-icon">📟</div>
+                <div class="integration-content">
+                  <h4>PagerDuty</h4>
+                  <p>Send critical alerts to PagerDuty for on-call engineers</p>
+                </div>
+                <div class="integration-toggle">
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="integration-item">
+                <div class="integration-icon">✉️</div>
+                <div class="integration-content">
+                  <h4>Email Notifications</h4>
+                  <p>Send alerts to specified email addresses</p>
+                </div>
+                <div class="integration-toggle">
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="integration-item">
+                <div class="integration-icon">💬</div>
+                <div class="integration-content">
+                  <h4>Slack</h4>
+                  <p>Post alerts to Slack channels</p>
+                </div>
+                <div class="integration-toggle">
+                  <label class="toggle-switch">
+                    <input type="checkbox" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Blackhole Registry Management -->
+          <section class="settings-section">
+            <div class="section-header">
+              <h2>Premium-Rate Blackhole Registry</h2>
+              <p class="section-description">Manage blocked number prefixes</p>
+            </div>
+            
+            <div class="registry-controls">
+              <div class="add-prefix-form">
+                <input type="text" placeholder="+1-900" class="prefix-input filter-input" id="newPrefix" />
+                <input type="text" placeholder="Country/Region" class="region-input filter-input" id="newRegion" />
+                <select class="risk-select filter-select" id="newRisk">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                </select>
+                <button class="btn btn-primary" id="addPrefixBtn">Add Prefix</button>
+              </div>
+            </div>
+            
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Prefix</th>
+                  <th>Region</th>
+                  <th>Risk Level</th>
+                  <th>Blocked Count</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="registryTableBody">
+                <tr>
+                  <td><code>+1-900</code></td>
+                  <td>US (Premium Services)</td>
+                  <td><span class="badge critical">Critical</span></td>
+                  <td>4,231</td>
+                  <td><button class="btn-icon delete">🗑️</button></td>
+                </tr>
+                <tr>
+                  <td><code>+44-871</code></td>
+                  <td>UK (High-Cost)</td>
+                  <td><span class="badge critical">Critical</span></td>
+                  <td>2,847</td>
+                  <td><button class="btn-icon delete">🗑️</button></td>
+                </tr>
+                <tr>
+                  <td><code>+1-976</code></td>
+                  <td>US (Adult Services)</td>
+                  <td><span class="badge critical">Critical</span></td>
+                  <td>1,923</td>
+                  <td><button class="btn-icon delete">🗑️</button></td>
+                </tr>
+                <tr>
+                  <td><code>+33-8</code></td>
+                  <td>France (Special Rate)</td>
+                  <td><span class="badge warning">High</span></td>
+                  <td>1,456</td>
+                  <td><button class="btn-icon delete">🗑️</button></td>
+                </tr>
+                <tr>
+                  <td><code>+49-900</code></td>
+                  <td>Germany (Premium)</td>
+                  <td><span class="badge critical">Critical</span></td>
+                  <td>987</td>
+                  <td><button class="btn-icon delete">🗑️</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Save Footer -->
+          <div class="settings-footer">
+            <button class="btn btn-lg btn-primary" id="saveSettingsBtn">Save All Changes</button>
+            <button class="btn btn-lg btn-secondary">Discard Changes</button>
+          </div>
+          
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.classList.toggle('light-mode', savedTheme === 'light');
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+    });
+
+    // Range Slider Update
+    const aitSensitivity = document.getElementById('aitSensitivity');
+    const aitSensitivityValue = document.getElementById('aitSensitivityValue');
+    
+    aitSensitivity.addEventListener('input', (e) => {
+      aitSensitivityValue.textContent = e.target.value;
+    });
+
+    // Add Prefix Functionality
+    document.getElementById('addPrefixBtn').addEventListener('click', () => {
+      const prefix = document.getElementById('newPrefix').value;
+      const region = document.getElementById('newRegion').value;
+      const risk = document.getElementById('newRisk').value;
+      
+      if (prefix && region) {
+        const tbody = document.getElementById('registryTableBody');
+        const row = tbody.insertRow(0);
+        
+        const riskBadgeClass = risk === 'critical' ? 'critical' : 'warning';
+        const riskLabel = risk.charAt(0).toUpperCase() + risk.slice(1);
+        
+        row.innerHTML = `
+          <td><code>${prefix}</code></td>
+          <td>${region}</td>
+          <td><span class="badge ${riskBadgeClass}">${riskLabel}</span></td>
+          <td>0</td>
+          <td><button class="btn-icon delete">🗑️</button></td>
+        `;
+        
+        // Add delete handler to new row
+        row.querySelector('.delete').addEventListener('click', function() {
+          if (confirm('Are you sure you want to remove this prefix from the blackhole registry?')) {
+            row.remove();
+          }
+        });
+        
+        // Clear form
+        document.getElementById('newPrefix').value = '';
+        document.getElementById('newRegion').value = '';
+        document.getElementById('newRisk').selectedIndex = 0;
+      } else {
+        alert('Please fill in both Prefix and Region fields.');
+      }
+    });
+
+    // Delete Prefix Functionality
+    document.querySelectorAll('.delete').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (confirm('Are you sure you want to remove this prefix from the blackhole registry?')) {
+          this.closest('tr').remove();
+        }
+      });
+    });
+
+    // Save Settings
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      alert('Settings saved successfully!');
+    });
+
+    // Highlight current page in sidebar
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.sidebar-nav .nav-item');
+    
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kite Concept Explainer: The Governance Gap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth;
+        }
+        .fade-transition {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .step-hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            display: none;
+        }
+        .step-active {
+            opacity: 1;
+            transform: translateY(0);
+            display: flex;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+        .bar-grow {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-indigo-100">
+
+    <div class="min-h-screen flex flex-col items-center py-12 px-6">
+        
+        <!-- Header / Hero -->
+        <div class="max-w-4xl w-full text-center mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                <i data-lucide="zap" class="w-3.5 h-3.5 fill-current"></i>
+                Strategic Insight: Kite FDaaS
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight mb-6">
+                The Governance Gap
+            </h1>
+            <p class="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                How a $6–8M "silent leak" is quietly subsidizing botnets—and how we reclaim our margin to fuel the Agentforce era.
+            </p>
+        </div>
+
+        <!-- Main Narrative Card -->
+        <div class="max-w-4xl w-full bg-white border border-slate-100 shadow-2xl rounded-3xl overflow-hidden flex flex-col min-h-[600px]">
+            
+            <!-- Progress Stepper -->
+            <div id="progress-container" class="flex w-full h-1.5 bg-slate-100">
+                <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-700 ease-in-out" style="width: 25%;"></div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-8 md:p-16 flex-grow flex flex-col md:flex-row gap-12 items-center" id="narrative-content">
+                
+                <!-- Left Side: Narrative Text -->
+                <div class="flex-1 space-y-8 fade-transition" id="text-container">
+                    <div>
+                        <span id="step-label" class="text-indigo-600 font-bold text-sm tracking-widest uppercase block mb-2">Part 01</span>
+                        <h2 id="step-title" class="text-3xl font-bold text-slate-900 leading-tight"></h2>
+                        <p id="step-subtitle" class="text-slate-500 font-medium mt-1"></p>
+                    </div>
+
+                    <p id="step-hook" class="text-lg text-slate-700 leading-relaxed"></p>
+
+                    <div id="extra-content" class="space-y-6">
+                        <!-- Dynamic content injected here (Common Assumption, Complexities, Mindset Shift, etc.) -->
+                    </div>
+                </div>
+
+                <!-- Right Side: Visual Metaphor -->
+                <div class="flex-1 w-full max-w-sm flex justify-center" id="visual-container">
+                    <!-- Dynamic SVG/HTML visual injected here -->
+                </div>
+
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="bg-slate-50 p-6 flex justify-between items-center border-t border-slate-100">
+                <button id="prev-btn" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-slate-300 transition-all cursor-not-allowed" disabled>
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i> Previous
+                </button>
+
+                <div id="step-indicator" class="text-slate-400 text-xs font-bold tracking-widest uppercase">
+                    Step 1 of 4
+                </div>
+
+                <button id="next-btn" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition-all">
+                    Next Insight <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer Insight -->
+        <div class="mt-12 text-slate-400 flex items-center gap-2 text-sm">
+            <i data-lucide="help-circle" class="w-4 h-4"></i> Use this tool to frame the Kite initiative to Executive Stakeholders.
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            {
+                title: "The Illusion of Growth",
+                subtitle: "Why we assume more traffic is always better.",
+                hook: "In the world of SaaS, we've been trained to celebrate every spike in the dashboard. More API calls, more messages, more data processing—it's the pulse of a healthy, growing platform, right?",
+                extra: `
+                    <div class="p-4 bg-slate-50 border-l-4 border-slate-300 italic text-slate-600">
+                        The surface-level assumption: Usage is a direct proxy for customer value and revenue.
+                    </div>
+                `,
+                visual: `
+                    <div class="relative w-full h-48 flex items-end justify-center gap-2 px-8">
+                        ${[40, 60, 45, 80, 55, 95, 70, 100].map((h, i) => `
+                            <div class="bg-blue-500 rounded-t-md bar-grow" style="height: ${h}%; width: 12%; opacity: ${0.3 + (i * 0.1)}"></div>
+                        `).join('')}
+                        <div class="absolute top-0 text-blue-600 animate-bounce">
+                            <i data-lucide="trending-up" class="w-12 h-12"></i>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "The Hidden Tension",
+                subtitle: "Deconstructing the 'Silent Leak'.",
+                hook: "Underneath those growth spikes lies a systemic friction. Not all traffic is created equal. Last year, $6–8M evaporated into a 'Silent Leak' that didn't help a single customer.",
+                extra: `
+                    <div class="grid gap-4">
+                        <div class="flex gap-4 items-start group">
+                            <i data-lucide="activity" class="text-red-500 mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-800">Artificial Inflation</h5>
+                                <p class="text-sm text-slate-500">AIT forces us to pay carrier costs for messages that reach botnets instead of humans.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <i data-lucide="lock" class="text-red-500 mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-800">Billing Evasion</h5>
+                                <p class="text-sm text-slate-500">Users exploit high-compute scripts but 'abort' sends to avoid legitimate billing.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <i data-lucide="cpu" class="text-red-500 mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-800">The Agent Loop</h5>
+                                <p class="text-sm text-slate-500">Without a governor, AI Agents can enter logic loops, spending thousands in milliseconds.</p>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                visual: `
+                    <div class="relative w-full h-48 flex items-center justify-center">
+                        <div class="w-32 h-32 border-4 border-dashed border-slate-300 rounded-full flex items-center justify-center relative animate-spin-slow">
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-white p-1 text-red-500">
+                                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="text-blue-600 font-bold">API</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "The Pivot: Margin is Oxygen",
+                subtitle: "Why Kite is a mission-critical investment.",
+                hook: "We aren't just 'blocking fraud.' We are reclaiming the margin that fuels our innovation. Every dollar lost to a botnet is a dollar stolen from our R&D roadmap.",
+                extra: `
+                    <div class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100 text-indigo-900 font-medium">
+                        The Mindset Shift: Fraud detection isn't a 'Security' task; it's a 'Growth' prerequisite. We cannot scale Agentforce safely if our foundation is leaking.
+                    </div>
+                `,
+                visual: `
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-inner flex flex-col items-center gap-4 border border-slate-200">
+                        <div class="flex gap-4">
+                            <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-slate-300 text-xs">Carrier Loss</div>
+                            <div class="bg-indigo-600 p-3 rounded-lg shadow-md text-white flex items-center gap-2 transform -translate-y-2 text-sm">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i> Kite Guardrail
+                            </div>
+                            <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-slate-300 text-xs">Compute Waste</div>
+                        </div>
+                        <div class="text-indigo-600 font-bold text-lg flex items-center gap-2">
+                            <i data-lucide="zap" class="w-5 h-5 fill-current"></i> Reclaimed Margin
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "The Provocation",
+                subtitle: "Reframing the future of Salesforce.",
+                hook: "As we move into an era of autonomous agents, the speed of spend will soon outpace the speed of human oversight.",
+                extra: `
+                    <div class="text-2xl font-bold text-indigo-600 leading-snug">
+                        Are we building a growth engine for our customers, or are we accidentally financing the infrastructure of our adversaries?
+                    </div>
+                `,
+                visual: `
+                    <div class="relative w-full h-64 flex flex-col items-center justify-center text-center">
+                        <div class="w-1 h-20 bg-gradient-to-t from-indigo-500 to-transparent mb-2"></div>
+                        <div class="bg-indigo-500 p-4 rounded-full text-white shadow-2xl shadow-indigo-200 mb-4 scale-125">
+                            <i data-lucide="zap" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 italic max-w-[200px]">"The safest platform has the smartest governor."</h4>
+                    </div>
+                `
+            }
+        ];
+
+        let currentStep = 0;
+
+        const updateUI = () => {
+            const step = steps[currentStep];
+            
+            // Text Content
+            document.getElementById('step-label').textContent = `Part 0${currentStep + 1}`;
+            document.getElementById('step-title').textContent = step.title;
+            document.getElementById('step-subtitle').textContent = step.subtitle;
+            document.getElementById('step-hook').textContent = step.hook;
+            document.getElementById('extra-content').innerHTML = step.extra || '';
+            document.getElementById('visual-container').innerHTML = step.visual;
+
+            // Indicator
+            document.getElementById('step-indicator').textContent = `Step ${currentStep + 1} of ${steps.length}`;
+            
+            // Progress Bar
+            const progress = ((currentStep + 1) / steps.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // Buttons State
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            if (currentStep === 0) {
+                prevBtn.disabled = true;
+                prevBtn.classList.add('text-slate-300', 'cursor-not-allowed');
+                prevBtn.classList.remove('text-slate-600', 'hover:bg-white', 'hover:shadow-sm');
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.classList.remove('text-slate-300', 'cursor-not-allowed');
+                prevBtn.classList.add('text-slate-600', 'hover:bg-white', 'hover:shadow-sm');
+            }
+
+            if (currentStep === steps.length - 1) {
+                nextBtn.innerHTML = `Restart Journey <i data-lucide="rotate-ccw" class="w-5 h-5"></i>`;
+            } else {
+                nextBtn.innerHTML = `Next Insight <i data-lucide="chevron-right" class="w-5 h-5"></i>`;
+            }
+
+            // Re-render Icons
+            lucide.createIcons();
+
+            // Transition Animation
+            const container = document.getElementById('text-container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 50);
+        };
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+            } else {
+                currentStep = 0;
+            }
+            updateUI();
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>

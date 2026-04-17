@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts & Kill-Switch - Kite FDaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🪁</span>
+          <span class="logo-text">Kite FDaaS</span>
+        </div>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="heatmap.html" class="nav-item">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">Revenue Heatmap</span>
+        </a>
+        <a href="ait-interceptor.html" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">AIT Interceptor</span>
+        </a>
+        <a href="agentforce.html" class="nav-item">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Agentforce Governor</span>
+        </a>
+        <a href="billing-recovery.html" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Billing Recovery</span>
+        </a>
+        <a href="security.html" class="nav-item">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label">Security Intelligence</span>
+        </a>
+        <a href="alerts.html" class="nav-item active">
+          <span class="nav-icon">🚨</span>
+          <span class="nav-label">Alerts & Kill-Switch</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+          <h1 class="page-title">Alerts & Kill-Switch Console</h1>
+        </div>
+        
+        <div class="top-bar-right">
+          <div class="search-box">
+            <input type="search" placeholder="Search..." />
+          </div>
+          
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon-dark">🌙</span>
+            <span class="theme-icon-light">☀️</span>
+          </button>
+          
+          <div class="user-menu">
+            <button class="user-avatar">SJ</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Kill-Switch Status Panel -->
+        <div class="killswitch-status-panel">
+          <div class="panel-header">
+            <h3>Active Kill-Switches</h3>
+            <span class="status-badge active">2 Active</span>
+          </div>
+          
+          <div class="killswitch-items">
+            <div class="killswitch-item critical">
+              <div class="item-header">
+                <span class="item-icon">🛑</span>
+                <span class="item-title">Agentforce Kill-Switch: AGT-9281-A</span>
+                <span class="item-duration">Active for 2h 15m</span>
+              </div>
+              <div class="item-body">
+                <p><strong>Trigger Reason:</strong> 478% deviation from 30-day average (spike from 1,200 TPS to 6,936 TPS)</p>
+                <p><strong>Org:</strong> SF-9281 (CID: 00D1234567890ABC)</p>
+                <p><strong>Auto-Resume:</strong> Will resume when velocity drops below 200% for 10 minutes</p>
+              </div>
+              <div class="item-actions">
+                <button class="btn btn-sm btn-secondary">Manual Resume</button>
+                <button class="btn btn-sm btn-primary">Extend Kill-Switch</button>
+              </div>
+            </div>
+            
+            <div class="killswitch-item critical">
+              <div class="item-header">
+                <span class="item-icon">🛑</span>
+                <span class="item-title">AIT Traffic Block: SF-7234</span>
+                <span class="item-duration">Active for 45m</span>
+              </div>
+              <div class="item-body">
+                <p><strong>Trigger Reason:</strong> Sustained premium-rate SMS traffic detected (287 messages to +1-900 numbers)</p>
+                <p><strong>Org:</strong> SF-7234 (CID: 00D9876543210XYZ)</p>
+                <p><strong>Auto-Resume:</strong> Manual review required before resumption</p>
+              </div>
+              <div class="item-actions">
+                <button class="btn btn-sm btn-secondary">Review Traffic Logs</button>
+                <button class="btn btn-sm btn-primary">Release Block</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert Filters -->
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label>Severity</label>
+            <select class="filter-select" id="severityFilter">
+              <option value="all">All</option>
+              <option value="critical">Critical</option>
+              <option value="warning">Warning</option>
+              <option value="info">Info</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Status</label>
+            <select class="filter-select" id="statusFilter">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="acknowledged">Acknowledged</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Date Range</label>
+            <select class="filter-select" id="dateFilter">
+              <option value="24h">Last 24 Hours</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+          </div>
+          
+          <button class="btn btn-primary">Apply</button>
+        </div>
+
+        <!-- Alerts Table (Expandable) -->
+        <div class="alerts-table-container">
+          <table class="data-table expandable">
+            <thead>
+              <tr>
+                <th width="40"></th>
+                <th>Timestamp</th>
+                <th>Alert Description</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="alert-row" data-alert-id="ALT-001">
+                <td>
+                  <button class="expand-btn">▶</button>
+                </td>
+                <td>2026-02-12 14:32</td>
+                <td>Agentforce velocity spike detected (Org: SF-9281)</td>
+                <td><span class="badge critical">Critical</span></td>
+                <td><span class="status-pill active">Active</span></td>
+                <td>
+                  <button class="btn-sm btn-secondary acknowledge-btn">Acknowledge</button>
+                </td>
+              </tr>
+              <tr class="alert-detail" data-parent="ALT-001" style="display: none;">
+                <td colspan="6">
+                  <div class="detail-panel-inline">
+                    <h4>Alert Details</h4>
+                    <div class="detail-grid">
+                      <div class="detail-row">
+                        <span class="detail-label">Alert ID</span>
+                        <span class="detail-value">ALT-001</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Trigger Condition</span>
+                        <span class="detail-value">TPS exceeded 400% of 30-day average</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Baseline TPS</span>
+                        <span class="detail-value">1,200 TPS</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Spike TPS</span>
+                        <span class="detail-value critical">6,936 TPS</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Action Taken</span>
+                        <span class="detail-value">Kill-Switch Activated</span>
+                      </div>
+                    </div>
+                    
+                    <h4>Recommended Actions</h4>
+                    <ul class="recommendations">
+                      <li>Investigate agent configuration for Org SF-9281</li>
+                      <li>Check for potential hallucination loops</li>
+                      <li>Review recent script changes</li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="alert-row" data-alert-id="ALT-002">
+                <td>
+                  <button class="expand-btn">▶</button>
+                </td>
+                <td>2026-02-12 14:15</td>
+                <td>Premium-rate SMS cluster blocked (Org: SF-7234)</td>
+                <td><span class="badge warning">Warning</span></td>
+                <td><span class="status-pill active">Active</span></td>
+                <td>
+                  <button class="btn-sm btn-secondary acknowledge-btn">Acknowledge</button>
+                </td>
+              </tr>
+              <tr class="alert-detail" data-parent="ALT-002" style="display: none;">
+                <td colspan="6">
+                  <div class="detail-panel-inline">
+                    <h4>Alert Details</h4>
+                    <div class="detail-grid">
+                      <div class="detail-row">
+                        <span class="detail-label">Alert ID</span>
+                        <span class="detail-value">ALT-002</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Trigger Condition</span>
+                        <span class="detail-value">287 messages to premium-rate numbers detected</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Number Prefix</span>
+                        <span class="detail-value">+1-900-xxx-xxxx</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Estimated Cost Avoided</span>
+                        <span class="detail-value">$14,350</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Action Taken</span>
+                        <span class="detail-value">Traffic Blocked</span>
+                      </div>
+                    </div>
+                    
+                    <h4>Recommended Actions</h4>
+                    <ul class="recommendations">
+                      <li>Review triggered send configurations</li>
+                      <li>Check subscriber list sources</li>
+                      <li>Verify data quality controls</li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="alert-row" data-alert-id="ALT-003">
+                <td>
+                  <button class="expand-btn">▶</button>
+                </td>
+                <td>2026-02-12 13:47</td>
+                <td>High processing, zero output detected (Org: SF-4521)</td>
+                <td><span class="badge warning">Warning</span></td>
+                <td><span class="status-pill active">Active</span></td>
+                <td>
+                  <button class="btn-sm btn-secondary acknowledge-btn">Acknowledge</button>
+                </td>
+              </tr>
+              <tr class="alert-detail" data-parent="ALT-003" style="display: none;">
+                <td colspan="6">
+                  <div class="detail-panel-inline">
+                    <h4>Alert Details</h4>
+                    <div class="detail-grid">
+                      <div class="detail-row">
+                        <span class="detail-label">Alert ID</span>
+                        <span class="detail-value">ALT-003</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Session ID</span>
+                        <span class="detail-value"><code>SES-4521-34567</code></span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Rows Processed</span>
+                        <span class="detail-value">2,145,300</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Output Rows</span>
+                        <span class="detail-value critical">0</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Recovery Fee</span>
+                        <span class="detail-value">$214.53</span>
+                      </div>
+                    </div>
+                    
+                    <h4>Recommended Actions</h4>
+                    <ul class="recommendations">
+                      <li>Flag for billing recovery review</li>
+                      <li>Analyze script behavior patterns</li>
+                      <li>Contact customer about usage patterns</li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="alert-row" data-alert-id="ALT-004">
+                <td>
+                  <button class="expand-btn">▶</button>
+                </td>
+                <td>2026-02-12 12:23</td>
+                <td>Temporal access anomaly: API-9281-A at 02:30 AM</td>
+                <td><span class="badge critical">Critical</span></td>
+                <td><span class="status-pill active">Active</span></td>
+                <td>
+                  <button class="btn-sm btn-secondary acknowledge-btn">Acknowledge</button>
+                </td>
+              </tr>
+              <tr class="alert-detail" data-parent="ALT-004" style="display: none;">
+                <td colspan="6">
+                  <div class="detail-panel-inline">
+                    <h4>Alert Details</h4>
+                    <div class="detail-grid">
+                      <div class="detail-row">
+                        <span class="detail-label">Alert ID</span>
+                        <span class="detail-value">ALT-004</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">API Token</span>
+                        <span class="detail-value"><code>API-9281-A</code></span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Expected Window</span>
+                        <span class="detail-value">09:00-18:00 PST</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Anomaly Time</span>
+                        <span class="detail-value critical">02:30 AM PST</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Geography</span>
+                        <span class="detail-value critical">Romania (Unexpected)</span>
+                      </div>
+                    </div>
+                    
+                    <h4>Recommended Actions</h4>
+                    <ul class="recommendations">
+                      <li>Review API key ownership and permissions</li>
+                      <li>Check for credential compromise</li>
+                      <li>Consider revoking and rotating credentials</li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="alert-row" data-alert-id="ALT-005">
+                <td>
+                  <button class="expand-btn">▶</button>
+                </td>
+                <td>2026-02-12 11:56</td>
+                <td>Scope creep detected: Leads → Financials access attempt</td>
+                <td><span class="badge warning">Warning</span></td>
+                <td><span class="status-pill active">Active</span></td>
+                <td>
+                  <button class="btn-sm btn-secondary acknowledge-btn">Acknowledge</button>
+                </td>
+              </tr>
+              <tr class="alert-detail" data-parent="ALT-005" style="display: none;">
+                <td colspan="6">
+                  <div class="detail-panel-inline">
+                    <h4>Alert Details</h4>
+                    <div class="detail-grid">
+                      <div class="detail-row">
+                        <span class="detail-label">Alert ID</span>
+                        <span class="detail-value">ALT-005</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">API Token</span>
+                        <span class="detail-value"><code>API-7234-B</code></span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Original Scope</span>
+                        <span class="detail-value">Leads: Read</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Attempted Scope</span>
+                        <span class="detail-value critical">Financials: Write</span>
+                      </div>
+                      <div class="detail-row">
+                        <span class="detail-label">Action Taken</span>
+                        <span class="detail-value">Access Blocked</span>
+                      </div>
+                    </div>
+                    
+                    <h4>Recommended Actions</h4>
+                    <ul class="recommendations">
+                      <li>Audit API token permissions</li>
+                      <li>Review application access patterns</li>
+                      <li>Contact integration owner</li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.classList.toggle('light-mode', savedTheme === 'light');
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+    });
+
+    // Expandable Alert Rows
+    document.querySelectorAll('.expand-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const row = e.target.closest('.alert-row');
+        const alertId = row.dataset.alertId;
+        const detailRow = document.querySelector(`.alert-detail[data-parent="${alertId}"]`);
+        
+        const isExpanded = detailRow.style.display === 'table-row';
+        detailRow.style.display = isExpanded ? 'none' : 'table-row';
+        btn.textContent = isExpanded ? '▶' : '▼';
+      });
+    });
+
+    // Acknowledge Buttons
+    document.querySelectorAll('.acknowledge-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const row = e.target.closest('.alert-row');
+        const statusPill = row.querySelector('.status-pill');
+        statusPill.textContent = 'Acknowledged';
+        statusPill.classList.remove('active');
+        statusPill.classList.add('inactive');
+        btn.disabled = true;
+        btn.textContent = 'Acknowledged';
+      });
+    });
+
+    // Highlight current page in sidebar
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.sidebar-nav .nav-item');
+    
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+
+  <style>
+    .status-badge {
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+    }
+    
+    .status-badge.active {
+      background: rgba(248, 81, 73, 0.15);
+      color: var(--accent-red);
+      border: 1px solid rgba(248, 81, 73, 0.3);
+    }
+  </style>
+</body>
+</html>

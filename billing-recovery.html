@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing Recovery - Kite FDaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🪁</span>
+          <span class="logo-text">Kite FDaaS</span>
+        </div>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="heatmap.html" class="nav-item">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">Revenue Heatmap</span>
+        </a>
+        <a href="ait-interceptor.html" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">AIT Interceptor</span>
+        </a>
+        <a href="agentforce.html" class="nav-item">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Agentforce Governor</span>
+        </a>
+        <a href="billing-recovery.html" class="nav-item active">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Billing Recovery</span>
+        </a>
+        <a href="security.html" class="nav-item">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label">Security Intelligence</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="nav-icon">🚨</span>
+          <span class="nav-label">Alerts & Kill-Switch</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+          <h1 class="page-title">RaiseError() Payload Recovery</h1>
+        </div>
+        
+        <div class="top-bar-right">
+          <div class="search-box">
+            <input type="search" placeholder="Search..." />
+          </div>
+          
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon-dark">🌙</span>
+            <span class="theme-icon-light">☀️</span>
+          </button>
+          
+          <div class="user-menu">
+            <button class="user-avatar">SJ</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Recovery Summary Cards -->
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="card-icon">🎯</div>
+            <div class="card-content">
+              <div class="card-label">Sessions Flagged</div>
+              <div class="card-value">2,341</div>
+              <div class="card-detail">Last 30 days</div>
+            </div>
+          </div>
+          
+          <div class="summary-card">
+            <div class="card-icon">💰</div>
+            <div class="card-content">
+              <div class="card-label">Compute Cost Recovered</div>
+              <div class="card-value">$127,450</div>
+              <div class="card-detail">10% recovery fee applied</div>
+            </div>
+          </div>
+          
+          <div class="summary-card">
+            <div class="card-icon">📊</div>
+            <div class="card-content">
+              <div class="card-label">Average Recovery Fee</div>
+              <div class="card-value">$54.42</div>
+              <div class="card-detail">Per flagged session</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters Bar -->
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label>Date Range</label>
+            <input type="date" class="filter-input" value="2026-01-13" />
+            <span>to</span>
+            <input type="date" class="filter-input" value="2026-02-12" />
+          </div>
+          
+          <div class="filter-group">
+            <label>Min Rows Processed</label>
+            <input type="number" class="filter-input" placeholder="100000" />
+          </div>
+          
+          <div class="filter-group">
+            <label>Org Filter</label>
+            <input type="search" class="filter-input" placeholder="SF-xxxx" />
+          </div>
+          
+          <button class="btn btn-primary">Apply Filters</button>
+          <button class="btn btn-secondary">Reset</button>
+        </div>
+
+        <!-- Sessions Table -->
+        <div class="sessions-table-container">
+          <table class="data-table clickable-rows">
+            <thead>
+              <tr>
+                <th>Session ID</th>
+                <th>Org</th>
+                <th>Rows Processed</th>
+                <th>Output Rows</th>
+                <th>RaiseError() Calls</th>
+                <th>Recovery Fee</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody">
+              <tr data-session-id="SES-9281-12345">
+                <td><code>SES-9281-12345</code></td>
+                <td>SF-9281</td>
+                <td>1,247,000</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$127.45</td>
+                <td>2026-02-10</td>
+              </tr>
+              <tr data-session-id="SES-7234-23456">
+                <td><code>SES-7234-23456</code></td>
+                <td>SF-7234</td>
+                <td>890,500</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$89.05</td>
+                <td>2026-02-10</td>
+              </tr>
+              <tr data-session-id="SES-4521-34567">
+                <td><code>SES-4521-34567</code></td>
+                <td>SF-4521</td>
+                <td>2,145,300</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$214.53</td>
+                <td>2026-02-09</td>
+              </tr>
+              <tr data-session-id="SES-3412-45678">
+                <td><code>SES-3412-45678</code></td>
+                <td>SF-3412</td>
+                <td>678,200</td>
+                <td>0</td>
+                <td>2</td>
+                <td class="recovery-fee">$67.82</td>
+                <td>2026-02-09</td>
+              </tr>
+              <tr data-session-id="SES-8765-56789">
+                <td><code>SES-8765-56789</code></td>
+                <td>SF-8765</td>
+                <td>1,534,600</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$153.46</td>
+                <td>2026-02-08</td>
+              </tr>
+              <tr data-session-id="SES-2198-67890">
+                <td><code>SES-2198-67890</code></td>
+                <td>SF-2198</td>
+                <td>423,800</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$42.38</td>
+                <td>2026-02-08</td>
+              </tr>
+              <tr data-session-id="SES-6543-78901">
+                <td><code>SES-6543-78901</code></td>
+                <td>SF-6543</td>
+                <td>987,400</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$98.74</td>
+                <td>2026-02-07</td>
+              </tr>
+              <tr data-session-id="SES-9876-89012">
+                <td><code>SES-9876-89012</code></td>
+                <td>SF-9876</td>
+                <td>1,765,900</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$176.59</td>
+                <td>2026-02-07</td>
+              </tr>
+              <tr data-session-id="SES-1234-90123">
+                <td><code>SES-1234-90123</code></td>
+                <td>SF-1234</td>
+                <td>543,200</td>
+                <td>0</td>
+                <td>3</td>
+                <td class="recovery-fee">$54.32</td>
+                <td>2026-02-06</td>
+              </tr>
+              <tr data-session-id="SES-5678-01234">
+                <td><code>SES-5678-01234</code></td>
+                <td>SF-5678</td>
+                <td>1,298,700</td>
+                <td>0</td>
+                <td>1</td>
+                <td class="recovery-fee">$129.87</td>
+                <td>2026-02-06</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="sessionDetailModal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>Session Details</h3>
+          <button class="modal-close" id="modalClose">×</button>
+        </div>
+        
+        <div class="modal-content" id="modalContent">
+          <!-- Populated by JavaScript -->
+        </div>
+        
+        <div class="modal-footer">
+          <button class="btn btn-secondary">Export Report</button>
+          <button class="btn btn-primary">Dispute Fee</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.classList.toggle('light-mode', savedTheme === 'light');
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+    });
+
+    // Session Details Data
+    const sessionsData = {
+      'SES-9281-12345': {
+        id: 'SES-9281-12345',
+        org: 'SF-9281',
+        cid: '00D1234567890ABC',
+        script: 'DataSyncScript_v2.ampscript',
+        startTime: '2026-02-10 08:32:15',
+        raiseErrorTime: '2026-02-10 08:47:23',
+        duration: '15m 8s',
+        rowsProcessed: 1247000,
+        outputRows: 0,
+        computeCost: 1274.50,
+        recoveryFee: 127.45
+      },
+      'SES-7234-23456': {
+        id: 'SES-7234-23456',
+        org: 'SF-7234',
+        cid: '00D9876543210XYZ',
+        script: 'BatchProcessor.ampscript',
+        startTime: '2026-02-10 10:15:32',
+        raiseErrorTime: '2026-02-10 10:26:18',
+        duration: '10m 46s',
+        rowsProcessed: 890500,
+        outputRows: 0,
+        computeCost: 890.50,
+        recoveryFee: 89.05
+      }
+      // Add more as needed
+    };
+
+    // Click row to open modal
+    const tableRows = document.querySelectorAll('#sessionsTableBody tr');
+    const modal = document.getElementById('sessionDetailModal');
+    const modalContent = document.getElementById('modalContent');
+    const modalClose = document.getElementById('modalClose');
+    const modalBackdrop = document.querySelector('.modal-backdrop');
+    
+    tableRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const sessionId = row.dataset.sessionId;
+        const session = sessionsData[sessionId] || {
+          id: sessionId,
+          org: row.cells[1].textContent,
+          cid: '00D0000000000000',
+          script: 'UnknownScript.ampscript',
+          startTime: '2026-02-10 08:00:00',
+          raiseErrorTime: '2026-02-10 08:15:00',
+          duration: '15m 0s',
+          rowsProcessed: parseInt(row.cells[2].textContent.replace(/,/g, '')),
+          outputRows: 0,
+          computeCost: parseFloat(row.cells[5].textContent.replace('$', '').replace(',', '')) * 10,
+          recoveryFee: parseFloat(row.cells[5].textContent.replace('$', '').replace(',', ''))
+        };
+        
+        showSessionDetails(session);
+      });
+    });
+    
+    function showSessionDetails(session) {
+      modalContent.innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-key">Session ID</span>
+            <span class="detail-val"><code>${session.id}</code></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">Organization</span>
+            <span class="detail-val">${session.org} (CID: ${session.cid})</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">Script Name</span>
+            <span class="detail-val">${session.script}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">Processing Start</span>
+            <span class="detail-val">${session.startTime}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">RaiseError() Timestamp</span>
+            <span class="detail-val">${session.raiseErrorTime}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">Duration</span>
+            <span class="detail-val">${session.duration}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">Rows Processed</span>
+            <span class="detail-val">${session.rowsProcessed.toLocaleString()}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-key">Output Rows</span>
+            <span class="detail-val">${session.outputRows}</span>
+          </div>
+        </div>
+        
+        <h4>Session Timeline</h4>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker start"></div>
+            <div class="timeline-content">
+              <strong>${session.startTime}</strong> Processing started
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker processing"></div>
+            <div class="timeline-content">
+              <strong>${session.startTime.split(' ')[0]} ${session.raiseErrorTime.split(' ')[1]}</strong> Data processing (${(session.rowsProcessed / 1000).toFixed(1)}K rows)
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker error"></div>
+            <div class="timeline-content">
+              <strong>${session.raiseErrorTime}</strong> RaiseError() called, 0 output
+            </div>
+          </div>
+        </div>
+        
+        <h4>Fee Calculation</h4>
+        <div class="fee-breakdown">
+          <div class="fee-row">
+            <span>Compute Cost (Processing Time × Rate)</span>
+            <span>$${session.computeCost.toFixed(2)}</span>
+          </div>
+          <div class="fee-row">
+            <span>Recovery Fee (10%)</span>
+            <span class="highlight">$${session.recoveryFee.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+      
+      modal.classList.add('active');
+      body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+      modal.classList.remove('active');
+      body.style.overflow = '';
+    }
+    
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+
+    // Highlight current page in sidebar
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.sidebar-nav .nav-item');
+    
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+
+  <style>
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+    
+    .summary-card {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-5);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+    }
+    
+    .card-icon {
+      font-size: var(--font-size-3xl);
+    }
+    
+    .card-content {
+      flex: 1;
+    }
+    
+    .card-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-1);
+    }
+    
+    .card-value {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-1);
+    }
+    
+    .card-detail {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+    
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    
+    .detail-key {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .detail-val {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+  </style>
+</body>
+</html>

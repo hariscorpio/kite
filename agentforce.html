@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentforce Governor - Kite FDaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🪁</span>
+          <span class="logo-text">Kite FDaaS</span>
+        </div>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="heatmap.html" class="nav-item">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">Revenue Heatmap</span>
+        </a>
+        <a href="ait-interceptor.html" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">AIT Interceptor</span>
+        </a>
+        <a href="agentforce.html" class="nav-item active">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Agentforce Governor</span>
+        </a>
+        <a href="billing-recovery.html" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Billing Recovery</span>
+        </a>
+        <a href="security.html" class="nav-item">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label">Security Intelligence</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="nav-icon">🚨</span>
+          <span class="nav-label">Alerts & Kill-Switch</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+          <h1 class="page-title">Agentforce Velocity Governor</h1>
+        </div>
+        
+        <div class="top-bar-right">
+          <div class="search-box">
+            <input type="search" placeholder="Search..." />
+          </div>
+          
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon-dark">🌙</span>
+            <span class="theme-icon-light">☀️</span>
+          </button>
+          
+          <div class="user-menu">
+            <button class="user-avatar">SJ</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Gauge and Kill-Switch Cards -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-6);">
+          <!-- Velocity Gauge -->
+          <div class="gauge-card">
+            <h3>Current System Velocity</h3>
+            <div class="velocity-gauge">
+              <svg viewBox="0 0 200 120" class="gauge-svg">
+                <path class="gauge-bg" d="M20,100 A80,80 0 0,1 180,100" stroke-linecap="round" />
+                <path class="gauge-fill" d="M20,100 A80,80 0 0,1 180,100" stroke-linecap="round" style="--fill-percent: 67" />
+              </svg>
+            </div>
+            <div class="gauge-value">
+              <span class="value">6,720</span>
+              <span class="unit">TPS</span>
+            </div>
+            <div class="gauge-status normal">Normal Operation</div>
+            <div class="gauge-threshold">Threshold: 10,000 TPS</div>
+          </div>
+
+          <!-- Kill-Switch Panel -->
+          <div class="killswitch-card">
+            <h3>Emergency Kill-Switch</h3>
+            <div class="killswitch-status">
+              <div class="status-indicator inactive"></div>
+              <span>No Active Kill-Switches</span>
+            </div>
+            
+            <button class="killswitch-button" id="killSwitchBtn">
+              <span class="killswitch-icon">🛑</span>
+              <span class="killswitch-label">Activate Kill-Switch</span>
+            </button>
+            
+            <div class="killswitch-info">
+              <strong>Auto-Trigger Threshold:</strong> 400% deviation from 30-day average
+            </div>
+            
+            <div class="killswitch-actions">
+              <button class="btn btn-sm btn-secondary">Configure Thresholds</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Agents Table -->
+        <div class="agents-section">
+          <div class="section-header">
+            <h3>Active Agentforce Instances</h3>
+            <div class="filter-pills">
+              <button class="pill active" data-filter="all">All (12)</button>
+              <button class="pill" data-filter="normal">Normal (9)</button>
+              <button class="pill" data-filter="throttled">Throttled (2)</button>
+              <button class="pill" data-filter="killed">Killed (1)</button>
+            </div>
+          </div>
+          
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Agent ID</th>
+                <th>Org</th>
+                <th>Current TPS</th>
+                <th>Budget Consumed</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="agentsTableBody">
+              <tr data-status="normal">
+                <td><code>AGT-9281-A</code></td>
+                <td>SF-9281</td>
+                <td>1,247 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 67%"></div>
+                  </div>
+                  <span class="progress-label">67%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="throttled">
+                <td><code>AGT-7234-B</code></td>
+                <td>SF-7234</td>
+                <td>3,421 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 89%"></div>
+                  </div>
+                  <span class="progress-label">89%</span>
+                </td>
+                <td><span class="badge warning">Throttled</span></td>
+                <td>
+                  <button class="btn-icon" title="Resume">▶</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="killed">
+                <td><code>AGT-4521-C</code></td>
+                <td>SF-4521</td>
+                <td>0 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 45%"></div>
+                  </div>
+                  <span class="progress-label">45%</span>
+                </td>
+                <td><span class="badge critical">Killed</span></td>
+                <td>
+                  <button class="btn-icon" title="Resume">▶</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-3412-D</code></td>
+                <td>SF-3412</td>
+                <td>892 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 34%"></div>
+                  </div>
+                  <span class="progress-label">34%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-8765-E</code></td>
+                <td>SF-8765</td>
+                <td>1,534 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 52%"></div>
+                  </div>
+                  <span class="progress-label">52%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-2198-F</code></td>
+                <td>SF-2198</td>
+                <td>743 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 28%"></div>
+                  </div>
+                  <span class="progress-label">28%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="throttled">
+                <td><code>AGT-6543-G</code></td>
+                <td>SF-6543</td>
+                <td>2,876 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 76%"></div>
+                  </div>
+                  <span class="progress-label">76%</span>
+                </td>
+                <td><span class="badge warning">Throttled</span></td>
+                <td>
+                  <button class="btn-icon" title="Resume">▶</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-9876-H</code></td>
+                <td>SF-9876</td>
+                <td>1,098 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 41%"></div>
+                  </div>
+                  <span class="progress-label">41%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-1234-I</code></td>
+                <td>SF-1234</td>
+                <td>654 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 19%"></div>
+                  </div>
+                  <span class="progress-label">19%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-5678-J</code></td>
+                <td>SF-5678</td>
+                <td>987 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 36%"></div>
+                  </div>
+                  <span class="progress-label">36%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-3344-K</code></td>
+                <td>SF-3344</td>
+                <td>1,234 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 58%"></div>
+                  </div>
+                  <span class="progress-label">58%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+              <tr data-status="normal">
+                <td><code>AGT-7788-L</code></td>
+                <td>SF-7788</td>
+                <td>876 TPS</td>
+                <td>
+                  <div class="progress-bar" style="width: 100px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: 44%"></div>
+                  </div>
+                  <span class="progress-label">44%</span>
+                </td>
+                <td><span class="badge normal">Normal</span></td>
+                <td>
+                  <button class="btn-icon" title="Throttle">⏸</button>
+                  <button class="btn-icon" title="Kill">🛑</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 30-Day Baseline Timeline -->
+        <div class="timeline-section">
+          <h3>30-Day Baseline vs. Current Traffic</h3>
+          <div class="timeline-chart">
+            <div class="chart-bars">
+              <div class="bar-group">
+                <div class="bar current" style="--height: 42%"></div>
+                <div class="bar baseline" style="--height: 40%"></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar current" style="--height: 45%"></div>
+                <div class="bar baseline" style="--height: 38%"></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar current" style="--height: 48%"></div>
+                <div class="bar baseline" style="--height: 42%"></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar current" style="--height: 52%"></div>
+                <div class="bar baseline" style="--height: 45%"></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar current" style="--height: 55%"></div>
+                <div class="bar baseline" style="--height: 43%"></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar current" style="--height: 58%"></div>
+                <div class="bar baseline" style="--height: 41%"></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar current" style="--height: 67%"></div>
+                <div class="bar baseline" style="--height: 44%"></div>
+              </div>
+            </div>
+            <div class="chart-x-axis">
+              <span>-30d</span>
+              <span>-20d</span>
+              <span>-10d</span>
+              <span>Today</span>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="dot baseline"></span>30-Day Baseline</div>
+            <div class="legend-item"><span class="dot current"></span>Current Traffic</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.classList.toggle('light-mode', savedTheme === 'light');
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+    });
+
+    // Kill-Switch Button
+    document.getElementById('killSwitchBtn').addEventListener('click', () => {
+      if (confirm('Are you sure you want to activate the Emergency Kill-Switch? This will halt all Agentforce instances immediately.')) {
+        alert('Kill-Switch activated! All Agentforce instances have been halted.');
+      }
+    });
+
+    // Filter Pills
+    const filterPills = document.querySelectorAll('.filter-pills .pill');
+    const agentRows = document.querySelectorAll('#agentsTableBody tr');
+    
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.dataset.filter;
+        
+        // Update active pill
+        filterPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        
+        // Filter rows
+        agentRows.forEach(row => {
+          if (filter === 'all' || row.dataset.status === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Highlight current page in sidebar
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.sidebar-nav .nav-item');
+    
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

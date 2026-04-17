@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Intelligence - Kite FDaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🪁</span>
+          <span class="logo-text">Kite FDaaS</span>
+        </div>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="heatmap.html" class="nav-item">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">Revenue Heatmap</span>
+        </a>
+        <a href="ait-interceptor.html" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">AIT Interceptor</span>
+        </a>
+        <a href="agentforce.html" class="nav-item">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Agentforce Governor</span>
+        </a>
+        <a href="billing-recovery.html" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Billing Recovery</span>
+        </a>
+        <a href="security.html" class="nav-item active">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label">Security Intelligence</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="nav-icon">🚨</span>
+          <span class="nav-label">Alerts & Kill-Switch</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+          <h1 class="page-title">Security & Access Intelligence</h1>
+        </div>
+        
+        <div class="top-bar-right">
+          <div class="search-box">
+            <input type="search" placeholder="Search..." />
+          </div>
+          
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon-dark">🌙</span>
+            <span class="theme-icon-light">☀️</span>
+          </button>
+          
+          <div class="user-menu">
+            <button class="user-avatar">SJ</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Tabs Container -->
+        <div class="tabs-container">
+          <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="temporal">
+              Temporal Fingerprinting
+            </button>
+            <button class="tab-btn" data-tab="scope">
+              Scope Creep Firewall
+            </button>
+            <button class="tab-btn" data-tab="ghost">
+              Headless Actor Discovery
+            </button>
+          </div>
+          
+          <div class="tabs-content">
+            <!-- Tab 1: Temporal Fingerprinting -->
+            <div class="tab-panel active" id="tabTemporal">
+              <div class="panel-header">
+                <h3>API Token Activity vs. Business Hours</h3>
+                <div class="panel-controls">
+                  <select class="filter-select">
+                    <option>Last 7 Days</option>
+                    <option selected>Last 30 Days</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="timeline-viz">
+                <div class="timeline-header">
+                  <div class="timeline-labels">
+                    <span>00:00</span>
+                    <span>06:00</span>
+                    <span>12:00</span>
+                    <span>18:00</span>
+                    <span>24:00</span>
+                  </div>
+                </div>
+                
+                <div class="timeline-rows">
+                  <div class="timeline-row">
+                    <div class="row-label">API-9281-A</div>
+                    <div class="row-timeline">
+                      <div class="time-band business-hours" style="left: 33%; width: 34%"></div>
+                      <div class="activity-marker normal" style="left: 40%" title="Activity at 9:30 AM"></div>
+                      <div class="activity-marker normal" style="left: 50%" title="Activity at 12:00 PM"></div>
+                      <div class="activity-marker anomaly" style="left: 85%" title="Activity at 2:30 AM"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="timeline-row">
+                    <div class="row-label">API-7234-B</div>
+                    <div class="row-timeline">
+                      <div class="time-band business-hours" style="left: 33%; width: 34%"></div>
+                      <div class="activity-marker normal" style="left: 38%" title="Activity at 9:00 AM"></div>
+                      <div class="activity-marker normal" style="left: 55%" title="Activity at 1:00 PM"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="timeline-row">
+                    <div class="row-label">API-4521-C</div>
+                    <div class="row-timeline">
+                      <div class="time-band business-hours" style="left: 33%; width: 34%"></div>
+                      <div class="activity-marker anomaly" style="left: 15%" title="Activity at 3:30 AM"></div>
+                      <div class="activity-marker normal" style="left: 45%" title="Activity at 11:00 AM"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="timeline-row">
+                    <div class="row-label">API-3412-D</div>
+                    <div class="row-timeline">
+                      <div class="time-band business-hours" style="left: 33%; width: 34%"></div>
+                      <div class="activity-marker normal" style="left: 42%" title="Activity at 10:00 AM"></div>
+                      <div class="activity-marker normal" style="left: 60%" title="Activity at 2:30 PM"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="timeline-row">
+                    <div class="row-label">API-8765-E</div>
+                    <div class="row-timeline">
+                      <div class="time-band business-hours" style="left: 33%; width: 34%"></div>
+                      <div class="activity-marker anomaly" style="left: 92%" title="Activity at 10:00 PM"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="anomalies-table">
+                <h4>Recent Anomalies</h4>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Token ID</th>
+                      <th>Timestamp</th>
+                      <th>Expected Window</th>
+                      <th>Geography</th>
+                      <th>Risk Score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>API-9281-A</code></td>
+                      <td>2026-02-12 02:30:15</td>
+                      <td>09:00-18:00 PST</td>
+                      <td>IP: Romania (Unexpected)</td>
+                      <td><span class="badge critical">High</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>API-4521-C</code></td>
+                      <td>2026-02-11 03:15:42</td>
+                      <td>08:00-17:00 EST</td>
+                      <td>IP: Ukraine (Unexpected)</td>
+                      <td><span class="badge critical">High</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>API-8765-E</code></td>
+                      <td>2026-02-10 22:45:18</td>
+                      <td>09:00-18:00 CST</td>
+                      <td>IP: Brazil (Unexpected)</td>
+                      <td><span class="badge warning">Medium</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 2: Scope Creep Firewall -->
+            <div class="tab-panel" id="tabScope">
+              <div class="panel-header">
+                <h3>Recent Scope Violations</h3>
+              </div>
+              
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Token ID</th>
+                    <th>Original Scope</th>
+                    <th>Attempted Scope</th>
+                    <th>Timestamp</th>
+                    <th>Action Taken</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>API-7234-B</code></td>
+                    <td><span class="scope-badge low">Leads: Read</span></td>
+                    <td><span class="scope-badge high">Financials: Write</span></td>
+                    <td>2026-02-12 11:15:32</td>
+                    <td><span class="badge critical">Blocked</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>API-3412-D</code></td>
+                    <td><span class="scope-badge low">Contacts: Read</span></td>
+                    <td><span class="scope-badge high">Users: Admin</span></td>
+                    <td>2026-02-11 14:23:47</td>
+                    <td><span class="badge critical">Blocked</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>API-9281-A</code></td>
+                    <td><span class="scope-badge low">Emails: Send</span></td>
+                    <td><span class="scope-badge high">Accounts: Write</span></td>
+                    <td>2026-02-10 09:42:15</td>
+                    <td><span class="badge critical">Blocked</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>API-6543-G</code></td>
+                    <td><span class="scope-badge low">Reports: Read</span></td>
+                    <td><span class="scope-badge high">Settings: Admin</span></td>
+                    <td>2026-02-09 16:58:22</td>
+                    <td><span class="badge critical">Blocked</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>API-1234-I</code></td>
+                    <td><span class="scope-badge low">Campaigns: Read</span></td>
+                    <td><span class="scope-badge high">Billing: Write</span></td>
+                    <td>2026-02-08 10:12:38</td>
+                    <td><span class="badge critical">Blocked</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div style="margin-top: var(--space-8);">
+                <h4 style="margin-bottom: var(--space-4); color: var(--text-primary);">Scope Escalation Patterns</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3);">
+                  <div style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-md); border-left: 3px solid var(--accent-red);">
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-1);">Most Common Pattern</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--text-primary); font-weight: var(--font-weight-semibold);">Read → Write Escalation</div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: var(--space-1);">47% of violations</div>
+                  </div>
+                  <div style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-md); border-left: 3px solid var(--accent-amber);">
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-1);">High Risk</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--text-primary); font-weight: var(--font-weight-semibold);">User → Admin Escalation</div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: var(--space-1);">28% of violations</div>
+                  </div>
+                  <div style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-md); border-left: 3px solid var(--accent-blue);">
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-1);">Financial Risk</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--text-primary); font-weight: var(--font-weight-semibold);">Data → Financial Access</div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: var(--space-1);">25% of violations</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Headless Actor Discovery -->
+            <div class="tab-panel" id="tabGhost">
+              <div class="panel-header">
+                <h3>Stagnant API Keys with High Activity</h3>
+              </div>
+              
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>API Key</th>
+                    <th>Last Credential Update</th>
+                    <th>Activity Level</th>
+                    <th>Owner Status</th>
+                    <th>Risk Score</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>API-5123-OLD</code></td>
+                    <td>2022-03-15 (3.9 years ago)</td>
+                    <td>
+                      <div class="activity-bar high">
+                        <div class="activity-fill" style="width: 85%"></div>
+                      </div>
+                      <span>High</span>
+                    </td>
+                    <td><span class="status-pill inactive">User Inactive</span></td>
+                    <td><span class="risk-score critical">92</span></td>
+                    <td>
+                      <button class="btn-icon" title="Revoke">🚫</button>
+                      <button class="btn-icon" title="Investigate">🔍</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>API-2876-OLD</code></td>
+                    <td>2021-11-22 (4.2 years ago)</td>
+                    <td>
+                      <div class="activity-bar high">
+                        <div class="activity-fill" style="width: 78%"></div>
+                      </div>
+                      <span>High</span>
+                    </td>
+                    <td><span class="status-pill inactive">User Inactive</span></td>
+                    <td><span class="risk-score critical">88</span></td>
+                    <td>
+                      <button class="btn-icon" title="Revoke">🚫</button>
+                      <button class="btn-icon" title="Investigate">🔍</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>API-9234-OLD</code></td>
+                    <td>2023-01-08 (3.1 years ago)</td>
+                    <td>
+                      <div class="activity-bar">
+                        <div class="activity-fill" style="width: 62%"></div>
+                      </div>
+                      <span>Medium</span>
+                    </td>
+                    <td><span class="status-pill inactive">User Inactive</span></td>
+                    <td><span class="risk-score critical">75</span></td>
+                    <td>
+                      <button class="btn-icon" title="Revoke">🚫</button>
+                      <button class="btn-icon" title="Investigate">🔍</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>API-4567-OLD</code></td>
+                    <td>2022-07-19 (3.6 years ago)</td>
+                    <td>
+                      <div class="activity-bar high">
+                        <div class="activity-fill" style="width: 91%"></div>
+                      </div>
+                      <span>High</span>
+                    </td>
+                    <td><span class="status-pill active">Vendor Account</span></td>
+                    <td><span class="risk-score critical">95</span></td>
+                    <td>
+                      <button class="btn-icon" title="Revoke">🚫</button>
+                      <button class="btn-icon" title="Investigate">🔍</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>API-7821-OLD</code></td>
+                    <td>2023-04-12 (2.8 years ago)</td>
+                    <td>
+                      <div class="activity-bar">
+                        <div class="activity-fill" style="width: 54%"></div>
+                      </div>
+                      <span>Medium</span>
+                    </td>
+                    <td><span class="status-pill inactive">User Inactive</span></td>
+                    <td><span class="risk-score critical">68</span></td>
+                    <td>
+                      <button class="btn-icon" title="Revoke">🚫</button>
+                      <button class="btn-icon" title="Investigate">🔍</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.classList.toggle('light-mode', savedTheme === 'light');
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+    });
+
+    // Tab Switching
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.tab;
+        
+        // Remove active from all
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        
+        // Add active to clicked
+        btn.classList.add('active');
+        const panelId = `tab${targetTab.charAt(0).toUpperCase() + targetTab.slice(1)}`;
+        document.getElementById(panelId).classList.add('active');
+      });
+    });
+
+    // Highlight current page in sidebar
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.sidebar-nav .nav-item');
+    
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kite FDaaS: Business Process Flow Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base and Custom Styles */
+        body { font-family: 'Inter', sans-serif; }
+        .canvas-card { background-color: #ffffff; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); padding: 1.5rem; height: 100%; border-top: 4px solid #4f46e5; }
+        
+        /* Process Flow Diagram Styles */
+        .process-flow { display: flex; align-items: stretch; gap: 0.5rem; overflow-x: auto; padding: 1rem 0; }
+        .process-step { flex: 0 0 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; text-align: center; position: relative; font-size: 0.8rem; min-height: 80px; }
+        .process-step.pain-point { border-color: #ef4444; background-color: #fee2e2; color: #991b1b; font-weight: 500; }
+        .process-step.future-step { border-color: #22c55e; background-color: #dcfce7; color: #166534; font-weight: 500; }
+        .process-arrow { display: flex; justify-content: center; align-items: center; color: #9ca3af; font-size: 1.5rem; font-weight: bold; }
+        
+        .label-pill { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 9999px; margin-bottom: 0.5rem; }
+        .persona-label { background-color: #e0e7ff; color: #4338ca; }
+        .benefit-label { background-color: #dcfce7; color: #15803d; }
+
+        /* Print Styles */
+        @media print {
+            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; background-color: white !important; }
+            #header { display: none !important; }
+            .canvas-card { box-shadow: none; border: 1px solid #e5e7eb; page-break-inside: avoid; margin-bottom: 1rem; }
+            .process-flow { display: flex; flex-wrap: wrap; gap: 1rem; }
+            .process-arrow { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 p-4 sm:p-6 lg:p-8">
+    <header id="header" class="flex justify-between items-center mb-6 border-b pb-4">
+        <div>
+            <h1 class="text-2xl font-bold text-indigo-900">Kite FDaaS Strategic Summary</h1>
+            <p class="text-sm text-gray-500">Business Process & Feature Alignment Roadmap</p>
+        </div>
+        <button id="downloadButton" class="bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors shadow-lg">Download as PDF</button>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- FEATURE 1: AIT Interception -->
+        <div class="canvas-card">
+            <div class="flex justify-between items-start mb-4">
+                <span class="label-pill persona-label">Persona: David Chen</span>
+                <span class="font-bold text-xs text-indigo-600">Priority: P0</span>
+            </div>
+            <h2 class="text-xl font-bold mb-2">AIT "Zero-Touch" Interceptor</h2>
+            <p class="text-sm text-gray-600 mb-4 italic">"Stop paying for botnet traffic before it leaves the platform."</p>
+            
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Primary Benefit</h3>
+                <p class="text-sm text-green-700 font-medium">Direct Gross Margin recovery by eliminating $6–8M in unauthorized carrier leakage.</p>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Current State (Pain)</h3>
+                <div class="process-flow">
+                    <div class="process-step pain-point">Trigger Send API Called</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step pain-point">Carrier Dispatches to Premium Cluster</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step pain-point">SFMC Billed for Fraudulent Volume</div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Future State (Process Flow)</h3>
+                <div class="process-flow">
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">User Action</span>
+                        Request SMS via API
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">System (Kite)</span>
+                        Analyze Global Blackhole Registry
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">Outcome</span>
+                        Drop Packet / Alert Ops
+                    </div>
+                </div>
+                <ul class="text-[11px] text-gray-500 mt-2 list-disc pl-4">
+                    <li>Edge Case: If "Soft Match," route through low-cost verification path.</li>
+                    <li>Acceptance: 50%+ reduction in unauthorized carrier spend.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FEATURE 2: Agentforce Velocity Governor -->
+        <div class="canvas-card">
+            <div class="flex justify-between items-start mb-4">
+                <span class="label-pill persona-label">Persona: Marcus Thorne</span>
+                <span class="font-bold text-xs text-indigo-600">Priority: P0</span>
+            </div>
+            <h2 class="text-xl font-bold mb-2">Agentforce Velocity Governor</h2>
+            <p class="text-sm text-gray-600 mb-4 italic">"Real-time rate-limiting to prevent hallucination-driven loops."</p>
+            
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Primary Benefit</h3>
+                <p class="text-sm text-green-700 font-medium">Safe scaling of AI agents without risk of budget exhaustion or infrastructure runaway.</p>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Current State (Pain)</h3>
+                <div class="process-flow">
+                    <div class="process-step pain-point">AI Agent enters Logic Loop</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step pain-point">Spawns 1M+ Unintended API Calls</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step pain-point">Customer Budget Exhausted in Seconds</div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Future State (Process Flow)</h3>
+                <div class="process-flow">
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">User Action</span>
+                        Agent Triggers Automation
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">System (Kite)</span>
+                        Check Org-Level Per-Min Velocity
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">Outcome</span>
+                        Apply Throttle / Alert Admin
+                    </div>
+                </div>
+                <ul class="text-[11px] text-gray-500 mt-2 list-disc pl-4">
+                    <li>Decision: If exceeding hard cap, trigger "Kill-Switch" protocols.</li>
+                    <li>Acceptance: Sub-second latency on rate-limit decisions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FEATURE 3: RaiseError Recovery -->
+        <div class="canvas-card">
+            <div class="flex justify-between items-start mb-4">
+                <span class="label-pill persona-label">Persona: Sarah Jenkins</span>
+                <span class="font-bold text-xs text-indigo-600">Priority: P0</span>
+            </div>
+            <h2 class="text-xl font-bold mb-2">RaiseError() Payload Recovery</h2>
+            <p class="text-sm text-gray-600 mb-4 italic">"Closing the billing evasion loop on compute-heavy scripts."</p>
+            
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Primary Benefit</h3>
+                <p class="text-sm text-green-700 font-medium">Monetizes previously "free" compute power currently exploited by users.</p>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Current State (Pain)</h3>
+                <div class="process-flow">
+                    <div class="process-step pain-point">User executes 10M row data sync</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step pain-point">Script calls RaiseError() at end</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step pain-point">Compute used but Send is not billable</div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Future State (Process Flow)</h3>
+                <div class="process-flow">
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">User Action</span>
+                        Starts High-Volume Send
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">System (Kite)</span>
+                        Telemetry identifies Aborted Payload
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">System (Org62)</span>
+                        Auto-Calculate Compute Fee
+                    </div>
+                </div>
+                <ul class="text-[11px] text-gray-500 mt-2 list-disc pl-4">
+                    <li>Acceptance: Automated 10% recovery fee applied to high-processing aborts.</li>
+                    <li>Outcome: Finance dashboard displays "Recovered Server Costs."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FEATURE 4: Kill-Switch -->
+        <div class="canvas-card">
+            <div class="flex justify-between items-start mb-4">
+                <span class="label-pill persona-label">Persona: Sarah / David</span>
+                <span class="font-bold text-xs text-indigo-600">Priority: P0</span>
+            </div>
+            <h2 class="text-xl font-bold mb-2">Malicious Traffic "Kill-Switch"</h2>
+            <p class="text-sm text-gray-600 mb-4 italic">"Platform-wide protection against extreme deviation attacks."</p>
+            
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Primary Benefit</h3>
+                <p class="text-sm text-green-700 font-medium">Protects whole-platform latency and prevents catastrophic financial loss.</p>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Process Flow</h3>
+                <div class="process-flow">
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">Trigger</span>
+                        Traffic spikes 400% vs 30-day Avg
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">System (Kite)</span>
+                        Evaluate Confidence Score
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step future-step">
+                        <span class="text-[10px] opacity-70">Action</span>
+                        Global Shut-off / PagerDuty Alert
+                    </div>
+                </div>
+                <ul class="text-[11px] text-gray-500 mt-2 list-disc pl-4">
+                    <li>Notification: Instant alert to Security Ops and FinOps Directors.</li>
+                    <li>Decision: Manual override available via Auth Handshake.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-12 text-center text-gray-400 text-xs border-t pt-4">
+        <p>&copy; 2026 Salesforce Marketing Cloud - Internal Strategy Document. Not for External Distribution.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const downloadButton = document.getElementById('downloadButton');
+            if(downloadButton) {
+                downloadButton.addEventListener('click', () => window.print());
+            }
+        });
+    </script>
+</body>
+</html>
