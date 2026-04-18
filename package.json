@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "A zero-dependency, browser-ready prototype for **Project Kite** — Salesforce Marketing Cloud's Fraud Detection as a Service (FDaaS) platform.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hariscorpio/kite.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hariscorpio/kite/issues"
+  },
+  "homepage": "https://github.com/hariscorpio/kite#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
